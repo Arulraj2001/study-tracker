@@ -1,0 +1,465 @@
+Create a **fully functional, advanced Study Tracker Dashboard Web App** using only:
+
+* HTML
+* CSS
+* Vanilla JavaScript
+* Bootstrap 5
+
+---
+
+# ⚠️ STRICT REQUIREMENTS
+
+* Frontend only (no backend)
+* Use **localStorage** for all data persistence (acts as cache)
+* Single file: everything inside `index.html`
+* Fully responsive (mobile + desktop)
+* Clean, minimal, modern UI
+* Use Bootstrap cards, grid, navbar, modals
+* Include Floating Action Button (FAB)
+* Use icons (FontAwesome or Bootstrap Icons)
+* Smooth animations and transitions
+* No incomplete features
+
+---
+
+# 🧠 CORE SYSTEM DESIGN
+
+The app must follow 3 layers:
+
+1. **Execution Layer** → Daily Practice + Tasks
+2. **Tracking Layer** → Topics + Revision
+3. **Analysis Layer** → Performance + Insights
+
+---
+
+# 🏠 1. DASHBOARD (MAIN CONTROL PANEL)
+
+## Show:
+
+* 🔥 Current Streak
+* 🏆 Best Streak
+* Total Topics
+* Completed Topics
+* Pending Topics
+* Overdue Topics
+
+---
+
+## ✅ ADD: TODAY FOCUS PANEL (MOST IMPORTANT)
+
+Display:
+
+* 📌 Today Tasks (based on deadline)
+* ⚠️ Overdue Tasks
+* ⚡ Daily Practice Status
+
+This section must guide user on **what to do today**
+
+---
+
+## ✅ ADD: YESTERDAY SUMMARY
+
+* Tasks completed
+* Tasks missed
+
+---
+
+## Include:
+
+* Progress bar (overall completion %)
+* Subject-wise mini progress (Quant, Reasoning, English, GK)
+
+---
+
+# ⚡ 2. DAILY PRACTICE (NO MISS ZONE 🔥)
+
+## FEATURES:
+
+* Add / Edit / Delete practice items
+* Each item:
+
+  * name
+  * target (e.g., 10 min)
+  * completed (true/false)
+  * date
+
+---
+
+## LOGIC:
+
+* Auto reset daily (based on date)
+* Show completion count (e.g., 4/5)
+* If ALL completed → increase streak
+* If missed day → reset streak
+
+---
+
+## UI:
+
+* Checklist style
+* Card layout
+* FAB button → opens modal to add/edit
+
+---
+
+# 📚 3. ADVANCED TOPIC TRACKER (CORE SYSTEM)
+
+Each topic must include:
+
+* id
+* name
+* subject (Quant / Reasoning / English / GK)
+* priority (High 🔴 / Medium 🟡 / Low 🟢)
+* status:
+
+  * Not Started
+  * In Progress
+  * Completed
+* createdDate
+* targetDate (deadline)
+* revisionCount
+* revisionDates (array)
+* lastRevised
+* notes (optional)
+
+---
+
+## FEATURES:
+
+### ✅ Subject Tabs
+
+* Quant | Reasoning | English | GK
+
+---
+
+### ✅ Topic Card UI:
+
+Show:
+
+* Topic Name
+* Status badge
+* Priority badge
+* Deadline
+* Revision count 🔁
+* Last revised date
+
+---
+
+### ✅ ACTIONS:
+
+* Mark Complete
+* Mark In Progress
+* Edit
+* Delete
+* 🔁 Revise Button:
+
+  * Increase revisionCount
+  * Add current date
+  * Update lastRevised
+
+---
+
+### ✅ QUICK ADD MODE (NEW 🔥)
+
+Allow adding topic instantly without modal:
+
+Example input:
+
+* Simplification [Quant] [High]
+
+---
+
+### ✅ FILTERS:
+
+* All
+* Completed
+* Pending
+* In Progress
+* Overdue
+
+---
+
+### ✅ SEARCH BAR
+
+Search topics instantly
+
+---
+
+### ✅ SORT OPTIONS
+
+* By date
+* By revision count
+* By priority
+* By status
+
+---
+
+### ✅ DEADLINE LOGIC
+
+* If targetDate < today AND not completed → mark as 🔴 Overdue
+* Overdue topics auto appear in Today Focus
+
+---
+
+### ✅ AUTO CARRY FORWARD
+
+* Pending/overdue topics automatically move to next day focus
+
+---
+
+### ✅ SUBJECT PROGRESS
+
+Show:
+
+Quant → 12 / 20 completed (progress bar)
+
+---
+
+# 🔁 4. REVISION SYSTEM (SMART)
+
+## FEATURES:
+
+* Track revision count
+* Store revision history (dates)
+
+---
+
+## VISUAL INDICATORS:
+
+* 0 revisions → 🔴 Weak
+* 1–2 → 🟡 Average
+* 3+ → 🟢 Strong
+
+---
+
+## ✅ ADD: REVISION SUGGESTION ENGINE
+
+Highlight:
+
+* Topics not revised
+* Low revision topics
+
+---
+
+# 📅 5. TIMELINE VIEW
+
+Display topics grouped by:
+
+* Today
+* Tomorrow
+* Upcoming
+* Overdue
+
+---
+
+## COLOR CODING:
+
+* Today → Blue
+* Upcoming → Grey
+* Overdue → Red
+
+---
+
+# 📊 6. ANALYSIS DASHBOARD
+
+---
+
+## 📈 COMPLETION STATS
+
+* Total topics
+* Completed %
+* Pending %
+
+---
+
+## 📉 WEAK AREA DETECTION
+
+* Topics with low revision
+* Subjects with low completion %
+
+---
+
+## 🔁 REVISION ANALYSIS
+
+* Average revision per topic
+* Topics not revised
+
+---
+
+## 🔥 CONSISTENCY
+
+* Current streak
+* Best streak
+* Missed days
+
+---
+
+## 📅 WEEKLY PERFORMANCE
+
+* Tasks completed this week
+* Daily practice completion %
+
+---
+
+## ⏱ DELAY ANALYSIS
+
+* Number of overdue tasks
+* Average delay days
+
+---
+
+## 🏆 PRODUCTIVITY SCORE (NEW 🔥)
+
+Calculate based on:
+
+* Task completion
+* Daily practice completion
+* Consistency
+
+---
+
+# 🧠 7. MISTAKE TRACKER
+
+---
+
+## FEATURES:
+
+* Add mistake:
+
+  * Subject
+  * Topic
+  * Mistake description
+  * Correct concept
+  * Mark as repeated mistake
+
+---
+
+## TRACK:
+
+* Frequency of repeated mistakes
+
+---
+
+# 🎉 8. MOTIVATION SYSTEM (NEW)
+
+Show dynamic messages:
+
+* 🔥 "Great! 3-day streak!"
+* 💪 "Keep going!"
+* 🎯 "Target almost done!"
+
+---
+
+# 🧭 9. DAILY USER FLOW (VERY IMPORTANT)
+
+---
+
+## STEP 1:
+
+Open Dashboard → check Today Focus
+
+---
+
+## STEP 2:
+
+Complete Daily Practice
+
+---
+
+## STEP 3:
+
+Work on Today Topics
+
+---
+
+## STEP 4:
+
+Mark tasks complete / revise
+
+---
+
+## STEP 5:
+
+System suggests revision
+
+---
+
+## STEP 6:
+
+End Day Summary:
+
+* Completed tasks
+* Pending tasks
+* Streak update
+
+---
+
+# ⚙️ DATA STORAGE (localStorage)
+
+Use keys:
+
+* topics
+* dailyPractice
+* streak
+* mistakes
+
+---
+
+## ON LOAD:
+
+* Load all data
+* Update UI
+* Compute Today Focus
+* Compute Overdue
+
+---
+
+## ON ACTION:
+
+* Save immediately
+* Update UI dynamically
+
+---
+
+# 🌙 EXTRA FEATURES
+
+* Dark mode toggle (save preference)
+* Toast notifications:
+
+  * Task added
+  * Completed
+  * Deleted
+* Smooth animations
+
+---
+
+# 📱 RESPONSIVENESS
+
+* Mobile-first design
+* Bootstrap grid system
+* Cards stack properly
+
+---
+
+# 📂 CODE STRUCTURE
+
+* Single file: index.html
+* CSS inside <style>
+* JS inside <script>
+* Clean and well-commented code
+
+---
+
+# 🚫 DO NOT
+
+* Do not use React / frameworks
+* Do not skip any feature
+* Do not leave placeholders
+* Do not require backend
+
+---
+
+# ✅ FINAL OUTPUT
+
+A **complete Study Operating System (not just tracker)**
+that guides daily execution, tracks topics, manages revision, analyzes performance, and builds consistency.
